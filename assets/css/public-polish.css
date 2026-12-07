@@ -291,65 +291,10 @@
 }
 
 
-/* Carbon Fiber + Soft Grain background system.
-   Subtle woven diagonal texture with fine monochrome grain; public pages only. */
-.public-site {
-  background-color: #0b0e18;
-  background-image:
-    radial-gradient(ellipse at 12% 8%, rgba(112, 78, 190, .10), transparent 34rem),
-    radial-gradient(ellipse at 88% 38%, rgba(45, 128, 145, .065), transparent 32rem),
-    repeating-linear-gradient(
-      45deg,
-      rgba(178, 195, 220, .022) 0px,
-      rgba(178, 195, 220, .022) 1px,
-      rgba(3, 6, 13, .035) 1px,
-      rgba(3, 6, 13, .035) 3px,
-      transparent 3px,
-      transparent 6px
-    ),
-    repeating-linear-gradient(
-      -45deg,
-      rgba(130, 151, 183, .018) 0px,
-      rgba(130, 151, 183, .018) 1px,
-      rgba(3, 6, 13, .03) 1px,
-      rgba(3, 6, 13, .03) 3px,
-      transparent 3px,
-      transparent 6px
-    ),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, #0b0e18 0%, #0a0d17 48%, #0b0e18 100%);
-  background-size:
-    auto,
-    auto,
-    8px 8px,
-    8px 8px,
-    180px 180px,
-    auto;
-  background-attachment: fixed;
-  background-blend-mode: screen, screen, soft-light, multiply, soft-light, normal;
-}
-@media (max-width: 760px) {
-  .public-site {
-    background-attachment: scroll;
-  }
-}
-
-
-/* Ensure the Carbon Fiber + Soft Grain texture is visibly rendered
-   above the page's base background, while remaining behind all content. */
+/* Carbon Fiber + Soft Grain — applied directly to the public-page body.
+   Direct background layers avoid pseudo-element stacking and opaque-body conflicts. */
 body.public-site {
-  position: relative;
-  isolation: isolate;
-  background: #0b0e18 !important;
-  background-image: none !important;
-}
-body.public-site::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-color: #0b0e18;
+  background-color: #0b0e18 !important;
   background-image:
     radial-gradient(ellipse at 12% 8%, rgba(112, 78, 190, .12), transparent 34rem),
     radial-gradient(ellipse at 88% 38%, rgba(45, 128, 145, .075), transparent 32rem),
@@ -368,11 +313,13 @@ body.public-site::before {
       transparent 3px,
       transparent 6px),
     url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, #0b0e18 0%, #0a0d17 48%, #0b0e18 100%);
-  background-size: auto, auto, 8px 8px, 8px 8px, 180px 180px, auto;
-  background-attachment: fixed;
-  background-blend-mode: screen, screen, soft-light, multiply, soft-light, normal;
+    linear-gradient(180deg, #0b0e18 0%, #0a0d17 48%, #0b0e18 100%) !important;
+  background-size: auto, auto, 8px 8px, 8px 8px, 180px 180px, auto !important;
+  background-attachment: fixed !important;
+  background-blend-mode: screen, screen, soft-light, multiply, soft-light, normal !important;
 }
 @media (max-width: 760px) {
-  body.public-site::before { background-attachment: scroll; }
+  body.public-site {
+    background-attachment: scroll !important;
+  }
 }

@@ -271,7 +271,7 @@ const year=document.querySelector("#year");if(year)year.textContent=new Date().g
  const desc=document.getElementById("skillInfoDescription");
  const example=document.getElementById("skillInfoExample");
  const close=()=>{if(modal){modal.hidden=true;document.body.classList.remove("modal-open")}};
- document.getElementById("techSkillGrid")?.addEventListener("click",event=>{
+ document.querySelector(".tech-hero-visual")?.addEventListener("click",event=>{
   const button=event.target.closest("[data-skill-info]");
   if(!button||!modal)return;
   const name=button.dataset.skillInfo, info=descriptions[name];

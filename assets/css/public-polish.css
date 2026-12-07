@@ -323,3 +323,14 @@ body.public-site {
     background-attachment: scroll !important;
   }
 }
+
+/* Page-level surfaces stay transparent so the body texture remains visible.
+   Intentionally does not target cards, panels, or other content components. */
+.public-site main,
+.public-site main > section,
+.public-site .intro-strip,
+.public-site .about-section,
+.public-site .testimonial-section,
+.public-site .site-footer {
+  background: transparent !important;
+}

@@ -240,3 +240,35 @@ const year=document.querySelector("#year");if(year)year.textContent=new Date().g
  document.addEventListener("pointercancel",release,{passive:true});
  document.addEventListener("visibilitychange",()=>{if(document.hidden)release()});
 })();
+
+
+/* Interactive explanations for each technology skill. */
+(()=> {
+ const descriptions = {
+  "Python": ["Bahasa pemrograman serbaguna yang mudah dibaca dan sering digunakan untuk otomasi, pengolahan data, scripting, serta pengembangan backend.", "Membuat script untuk mengolah data atau mengotomatisasi pekerjaan."],
+  "JavaScript": ["Bahasa pemrograman yang membuat halaman web menjadi interaktif. JavaScript juga dapat berjalan di server melalui runtime seperti Node.js.", "Menangani interaksi halaman, validasi form, dan komunikasi dengan API."],
+  "HTML5": ["Standar markup untuk menyusun struktur dan konten halaman web, seperti heading, paragraf, gambar, formulir, dan bagian halaman.", "Menyusun struktur halaman website dan elemen checkout."],
+  "CSS3": ["Bahasa stylesheet untuk mengatur tampilan website, termasuk warna, tipografi, layout, responsivitas, dan animasi.", "Membuat tampilan website responsif untuk ponsel dan desktop."],
+  "Supabase": ["Platform backend berbasis PostgreSQL yang menyediakan database, autentikasi, API, dan penyimpanan file.", "Menyimpan data project serta mengelola gambar melalui Storage."],
+  "SQL": ["Bahasa untuk membaca, menambahkan, memperbarui, dan menghapus data dalam database relasional seperti PostgreSQL.", "Mengelola data produk, pesanan, dan informasi project."],
+  "Backend": ["Bagian aplikasi yang berjalan di sisi server. Backend menangani logika bisnis, pemrosesan data, autentikasi, dan komunikasi dengan database atau layanan lain.", "Membuat endpoint API dan memproses permintaan dari frontend."],
+  "Cloudflare": ["Platform jaringan dan cloud yang menyediakan layanan seperti Workers untuk menjalankan kode serverless, D1 sebagai database, serta Pages untuk deployment web.", "Menjalankan backend API dengan Cloudflare Workers."],
+  "GitHub": ["Platform untuk menyimpan repository Git, melacak perubahan kode, bekerja dengan branch, dan berkolaborasi dalam pengembangan software.", "Mengelola source code dan riwayat perubahan project."]
+ };
+ const modal=document.getElementById("skillInfoModal");
+ const title=document.getElementById("skillInfoTitle");
+ const desc=document.getElementById("skillInfoDescription");
+ const example=document.getElementById("skillInfoExample");
+ const close=()=>{if(modal){modal.hidden=true;document.body.classList.remove("modal-open")}};
+ document.getElementById("techSkillGrid")?.addEventListener("click",event=>{
+  const button=event.target.closest("[data-skill-info]");
+  if(!button||!modal)return;
+  const name=button.dataset.skillInfo, info=descriptions[name];
+  if(!info)return;
+  title.textContent=name;desc.textContent=info[0];example.textContent=info[1];
+  modal.hidden=false;document.body.classList.add("modal-open");
+ });
+ document.getElementById("skillInfoClose")?.addEventListener("click",close);
+ modal?.addEventListener("click",event=>{if(event.target===modal)close()});
+ document.addEventListener("keydown",event=>{if(event.key==="Escape")close()});
+})();

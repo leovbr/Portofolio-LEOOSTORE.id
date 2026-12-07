@@ -15,6 +15,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="assets/js/app.js?v=packages-carousel-1" defer></script>
   <script src="assets/js/tech-stack.js?v=20261207-1" defer></script>
+  <script src="assets/js/language-selector.js?v=20261207-1" defer></script>
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -23,6 +24,12 @@
     <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false"><span></span><span></span></button>
     <nav class="main-nav" id="mainNav">
       <a href="#home" class="active">Home</a><a href="#projects">Projects</a><a href="about.html">About</a><a href="testimonials.html">Testimonials</a>
+      <div class="leo-language-wrap">
+        <button type="button" class="leo-language-button" id="leoLanguageButton" aria-haspopup="true" aria-expanded="false" aria-label="Pilih bahasa"><span id="leoLanguageFlag">🇮🇩</span><span id="leoLanguageLabel">ID / IDR</span><span class="leo-language-chevron">▾</span></button>
+        <div class="leo-language-menu" id="leoLanguageMenu" hidden>
+          <button type="button" data-lang="id">🇮🇩 Bahasa Indonesia</button><button type="button" data-lang="en">🇬🇧 English</button><button type="button" data-lang="ms">🇲🇾 Bahasa Melayu</button><button type="button" data-lang="zh-CN">🇨🇳 中文 (Mandarin)</button><button type="button" data-lang="ja">🇯🇵 日本語</button><button type="button" data-lang="ko">🇰🇷 한국어</button><button type="button" data-lang="es">🇪🇸 Español</button>
+        </div>
+      </div>
       <a class="nav-contact" href="#contact">Let's talk <span>↗</span></a>
     </nav>
   </header>
@@ -105,5 +112,6 @@
   <div class="description-modal" id="descriptionModal" hidden role="dialog" aria-modal="true" aria-labelledby="descriptionModalTitle"><div class="description-modal-panel"><div class="description-modal-head"><h2 id="descriptionModalTitle">Deskripsi project</h2><button type="button" id="descriptionModalClose" aria-label="Tutup deskripsi">×</button></div><div class="description-modal-body" id="descriptionModalBody"></div></div></div>
 
   <footer class="site-footer"><div class="section-wrap footer-bottom"><span>© 2026 LEOOSTORE.id. All rights reserved.</span></div></footer>
+  <div id="google_translate_element" style="display:none!important"></div>
 </body>
 </html>

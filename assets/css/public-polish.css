@@ -703,3 +703,19 @@ body.public-site [tabindex]:not([tabindex="-1"]) {
     scroll-snap-align: center !important;
   }
 }
+
+/* Let the hero proof cards use the full mobile content width instead of
+   inheriting the narrower centered text column. */
+@media (max-width: 760px) {
+  .public-site .hero-copy > .hero-proof-grid {
+    width: calc(100vw - 32px) !important;
+    max-width: none !important;
+    margin-left: calc(50% - 50vw + 16px) !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .public-site .hero-proof-grid > .hero-proof-card,
+  .public-site .hero-proof-grid > .hero-proof-benefits {
+    min-width: 0 !important;
+  }
+}

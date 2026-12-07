@@ -176,9 +176,7 @@
 
 
 /* Keep the skill panel compact until visitors request the full list. */
-#techSkillGrid:not(.show-all) > .tech-skill:nth-child(n + 13) {
-  display: none !important;
-}
+
 .tech-show-all {
   display: flex;
   align-items: center;
@@ -209,3 +207,45 @@
   transition: transform .2s ease;
 }
 .tech-show-all[aria-expanded="true"] span { transform: rotate(180deg); }
+
+
+/* Staggered reveal and collapse for the seven additional technology cards. */
+.tech-extra-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  grid-column: 1 / -1;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: max-height .72s cubic-bezier(.22,.75,.25,1), opacity .28s ease;
+}
+.tech-extra-grid.is-expanded {
+  opacity: 1;
+  pointer-events: auto;
+}
+.tech-extra-grid > .tech-skill {
+  opacity: 0;
+  transform: translateY(-9px) scale(.985);
+  transition: opacity .34s ease, transform .42s cubic-bezier(.2,.7,.2,1);
+  transition-delay: calc(var(--stagger, 0) * 65ms);
+}
+.tech-extra-grid.is-expanded > .tech-skill {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.tech-extra-grid > .tech-skill:nth-child(1) { --stagger: 0; }
+.tech-extra-grid > .tech-skill:nth-child(2) { --stagger: 1; }
+.tech-extra-grid > .tech-skill:nth-child(3) { --stagger: 2; }
+.tech-extra-grid > .tech-skill:nth-child(4) { --stagger: 3; }
+.tech-extra-grid > .tech-skill:nth-child(5) { --stagger: 4; }
+.tech-extra-grid > .tech-skill:nth-child(6) { --stagger: 5; }
+.tech-extra-grid > .tech-skill:nth-child(7) { --stagger: 6; }
+@media (prefers-reduced-motion: reduce) {
+  .tech-extra-grid,
+  .tech-extra-grid > .tech-skill {
+    transition-duration: .01ms;
+    transition-delay: 0ms;
+  }
+}

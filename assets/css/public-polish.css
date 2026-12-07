@@ -291,8 +291,8 @@
 }
 
 
-/* Carbon Fiber + Soft Grain — visible page-level texture only. */
-body.public-site {
+/* Carbon Fiber + Soft Grain — paint on the document canvas for seamless continuity. */
+html {
   background-color: #0b0e18 !important;
   background-image:
     radial-gradient(ellipse at 12% 8%, rgba(112, 78, 190, .16), transparent 34rem),
@@ -317,8 +317,8 @@ body.public-site {
   background-attachment: fixed !important;
   background-blend-mode: screen, screen, soft-light, soft-light, soft-light, normal !important;
 }
-@media (max-width: 760px) {
-  body.public-site { background-attachment: scroll !important; }
+body.public-site {
+  background: transparent !important;
 }
 
 /* Page-level surfaces stay transparent so the body texture remains visible.
@@ -330,4 +330,19 @@ body.public-site {
 .public-site .testimonial-section,
 .public-site .site-footer {
   background: transparent !important;
+}
+
+
+/* Keep the empty testimonial placeholder readable on tablet and phone widths. */
+@media (max-width: 800px) {
+  .public-site .home-testimonial-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .public-site .home-testimonial-grid > .testimonial-page-card {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    grid-column: 1 / -1 !important;
+    box-sizing: border-box !important;
+  }
 }

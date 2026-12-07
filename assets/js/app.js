@@ -247,8 +247,8 @@ const year=document.querySelector("#year");if(year)year.textContent=new Date().g
  const descriptions = {
   "Python": ["Bahasa pemrograman serbaguna yang mudah dibaca dan sering digunakan untuk otomasi, pengolahan data, scripting, serta pengembangan backend.", "Membuat script untuk mengolah data atau mengotomatisasi pekerjaan."],
   "JavaScript": ["Bahasa pemrograman yang membuat halaman web menjadi interaktif. JavaScript juga dapat berjalan di server melalui runtime seperti Node.js.", "Menangani interaksi halaman, validasi form, dan komunikasi dengan API."],
-  "HTML5": ["Standar markup untuk menyusun struktur dan konten halaman web, seperti heading, paragraf, gambar, formulir, dan bagian halaman.", "Menyusun struktur halaman website dan elemen checkout."],
-  "CSS3": ["Bahasa stylesheet untuk mengatur tampilan website, termasuk warna, tipografi, layout, responsivitas, dan animasi.", "Membuat tampilan website responsif untuk ponsel dan desktop."],
+  "HTML": ["Standar markup untuk menyusun struktur dan konten halaman web, seperti heading, paragraf, gambar, formulir, dan bagian halaman.", "Menyusun struktur halaman website dan elemen checkout."],
+  "CSS": ["Bahasa stylesheet untuk mengatur tampilan website, termasuk warna, tipografi, layout, responsivitas, dan animasi.", "Membuat tampilan website responsif untuk ponsel dan desktop."],
   "Supabase": ["Platform backend berbasis PostgreSQL yang menyediakan database, autentikasi, API, dan penyimpanan file.", "Menyimpan data project serta mengelola gambar melalui Storage."],
   "SQL": ["Bahasa untuk membaca, menambahkan, memperbarui, dan menghapus data dalam database relasional seperti PostgreSQL.", "Mengelola data produk, pesanan, dan informasi project."],
   "Backend": ["Bagian aplikasi yang berjalan di sisi server. Backend menangani logika bisnis, pemrosesan data, autentikasi, dan komunikasi dengan database atau layanan lain.", "Membuat endpoint API dan memproses permintaan dari frontend."],

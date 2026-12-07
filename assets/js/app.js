@@ -253,7 +253,18 @@ const year=document.querySelector("#year");if(year)year.textContent=new Date().g
   "SQL": ["Bahasa untuk membaca, menambahkan, memperbarui, dan menghapus data dalam database relasional seperti PostgreSQL.", "Mengelola data produk, pesanan, dan informasi project."],
   "Backend": ["Bagian aplikasi yang berjalan di sisi server. Backend menangani logika bisnis, pemrosesan data, autentikasi, dan komunikasi dengan database atau layanan lain.", "Membuat endpoint API dan memproses permintaan dari frontend."],
   "Cloudflare": ["Platform jaringan dan cloud yang menyediakan layanan seperti Workers untuk menjalankan kode serverless, D1 sebagai database, serta Pages untuk deployment web.", "Menjalankan backend API dengan Cloudflare Workers."],
-  "GitHub": ["Platform untuk menyimpan repository Git, melacak perubahan kode, bekerja dengan branch, dan berkolaborasi dalam pengembangan software.", "Mengelola source code dan riwayat perubahan project."]
+  "GitHub": ["Platform untuk menyimpan repository Git, melacak perubahan kode, bekerja dengan branch, dan berkolaborasi dalam pengembangan software.", "Mengelola source code dan riwayat perubahan project."],
+  "Node.js": ["Runtime JavaScript yang memungkinkan kode JavaScript dijalankan di luar browser, termasuk untuk membangun server dan layanan backend.", "Menjalankan tool pengembangan dan aplikasi berbasis JavaScript di lingkungan server."],
+  "npm": ["Node Package Manager, alat untuk memasang, memperbarui, dan mengelola package atau library JavaScript dalam sebuah project.", "Mengelola dependensi project dan menjalankan script pengembangan."],
+  "Git": ["Sistem version control untuk merekam perubahan kode, membandingkan versi, serta mengembalikan project ke kondisi sebelumnya.", "Mencatat perubahan kode dan mengelola riwayat pengembangan."],
+  "REST API": ["Pola komunikasi antaraplikasi melalui HTTP dengan endpoint dan metode seperti GET, POST, PUT, serta DELETE.", "Menghubungkan frontend dengan backend dan layanan eksternal."],
+  "Cloudflare Workers": ["Platform serverless untuk menjalankan kode backend di jaringan Cloudflare tanpa mengelola server sendiri.", "Menjalankan endpoint backend dan logika pemrosesan pesanan."],
+  "Cloudflare D1": ["Database SQL serverless dari Cloudflare yang menggunakan SQLite dan dapat diakses dari aplikasi Workers.", "Menyimpan dan membaca data aplikasi melalui backend Workers."],
+  "Supabase Storage": ["Layanan penyimpanan file dari Supabase untuk mengelola aset seperti gambar dan dokumen dengan bucket.", "Menyimpan gambar produk atau aset website."],
+  "Midtrans": ["Payment gateway yang menyediakan integrasi pembayaran digital melalui berbagai metode pembayaran.", "Menghubungkan proses checkout dengan pembayaran online."],
+  "Web Push": ["Teknologi notifikasi web yang memungkinkan website mengirim pemberitahuan ke perangkat pengguna dengan izin mereka.", "Mengirim pemberitahuan status pesanan kepada pelanggan."],
+  "Wrangler": ["Command-line interface resmi untuk mengembangkan, menguji, dan melakukan deployment aplikasi Cloudflare Workers.", "Mengelola konfigurasi dan deployment backend Cloudflare."]
+
  };
  const modal=document.getElementById("skillInfoModal");
  const title=document.getElementById("skillInfoTitle");

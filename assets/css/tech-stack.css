@@ -50,3 +50,73 @@
  .tech-hero-visual .float-chip small{font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){.tech-progress i{transition:none!important;width:var(--skill-level)}}
+
+
+/* Hide floating decorative callouts around the technology panel. */
+.tech-hero-visual .float-chip { display: none !important; }
+
+/* Small information controls on each technology card. */
+.tech-skill { position: relative; }
+.tech-info-button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 2;
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #a99af766;
+  border-radius: 50%;
+  background: #24283a;
+  color: #cfc2ff;
+  font: 700 11px/1 var(--display);
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.tech-info-button:hover, .tech-info-button:focus-visible {
+  background: #7964c8;
+  border-color: #c5b5ff;
+  color: #fff;
+  transform: scale(1.08);
+  outline: none;
+}
+.skill-info-modal[hidden] { display: none !important; }
+.skill-info-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: #050711cc;
+  backdrop-filter: blur(10px);
+}
+.skill-info-panel {
+  width: min(100%, 390px);
+  padding: 22px;
+  border: 1px solid #a99af755;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #1c1d31, #101420 78%);
+  box-shadow: 0 24px 80px #0009, 0 0 35px #8d76e522;
+}
+.skill-info-head { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.skill-info-kicker { color:#9edbd3; font-size:9px; font-weight:800; letter-spacing:1.8px; }
+.skill-info-head button {
+  width:30px;height:30px;border:1px solid #ffffff20;border-radius:9px;
+  background:#ffffff09;color:#e9e6f8;font-size:22px;cursor:pointer;
+}
+.skill-info-panel h2 {
+  margin:17px 0 9px;
+  color:#e9e2ff;
+  font:700 24px/1.2 var(--display);
+}
+.skill-info-panel p { margin:0; color:#b5b9ca; font-size:13px; line-height:1.8; }
+.skill-info-use {
+  display:grid; gap:6px; margin-top:18px; padding:13px;
+  border:1px solid #ffffff14; border-radius:11px;
+  background:#ffffff06;
+}
+.skill-info-use b { color:#a99af7; font-size:10px; letter-spacing:.8px; text-transform:uppercase; }
+.skill-info-use span { color:#d1d4e1; font-size:12px; line-height:1.7; }

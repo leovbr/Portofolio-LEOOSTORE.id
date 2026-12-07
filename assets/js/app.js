@@ -283,3 +283,18 @@ const year=document.querySelector("#year");if(year)year.textContent=new Date().g
  modal?.addEventListener("click",event=>{if(event.target===modal)close()});
  document.addEventListener("keydown",event=>{if(event.key==="Escape")close()});
 })();
+
+
+/* Expand/collapse the supporting technology cards after the first twelve. */
+(()=> {
+ const grid=document.getElementById("techSkillGrid");
+ const button=document.getElementById("techShowAll");
+ if(!grid||!button)return;
+ button.addEventListener("click",()=>{
+  const expanded=grid.classList.toggle("show-all");
+  button.setAttribute("aria-expanded",String(expanded));
+  button.innerHTML=expanded
+   ? 'Sembunyikan <span aria-hidden="true">⌄</span>'
+   : 'Lihat semuanya <span aria-hidden="true">⌄</span>';
+ });
+})();

@@ -525,3 +525,18 @@ body{top:0!important}.skiptranslate iframe{display:none!important}.goog-logo-lin
 .projects-section > .section-heading {
   display: none !important;
 }
+
+
+/* Simple explanatory labels above skills and project filters. */
+.section-intro-label {
+  margin: 0 0 12px;
+  color: var(--muted, #a7a8ba);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.project-intro-label {
+  margin: 0 0 14px;
+}

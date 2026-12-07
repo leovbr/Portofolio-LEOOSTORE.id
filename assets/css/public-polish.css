@@ -429,3 +429,46 @@ body.public-site [tabindex]:not([tabindex="-1"]) {
     box-sizing: border-box !important;
   }
 }
+
+
+/* Homepage: tighten the vertical flow from package note to testimonials,
+   contact, and the branded footer. */
+@media (max-width: 760px) {
+  .public-site .home-testimonials-section {
+    padding-top: 28px !important;
+    padding-bottom: 26px !important;
+  }
+  .public-site .home-testimonial-grid { margin-top: 20px !important; }
+  .public-site .home-testimonial-foot { margin-top: 14px !important; }
+  .public-site .contact-section {
+    padding-top: 20px !important;
+    padding-bottom: 34px !important;
+    margin-top: 0 !important;
+  }
+  .public-site .contact-panel { padding: 42px 22px !important; }
+  .public-site .site-footer .footer-main-content {
+    padding-top: 26px !important;
+    padding-bottom: 22px !important;
+  }
+  .public-site .footer-brand { display: inline-flex !important; margin-bottom: 12px !important; }
+  .public-site .footer-copy {
+    max-width: 520px;
+    margin: 0 !important;
+    color: #aeb5c7;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .public-site .site-footer .footer-bottom {
+    justify-content: flex-start !important;
+    min-height: 48px !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+}
+@media (min-width: 761px) {
+  .public-site .home-testimonials-section { padding-top: 48px; padding-bottom: 42px; }
+  .public-site .contact-section { padding-top: 36px; padding-bottom: 48px; }
+  .public-site .footer-main-content { padding-top: 34px; padding-bottom: 26px; }
+  .public-site .footer-brand { display: inline-flex; margin-bottom: 12px; }
+  .public-site .footer-copy { max-width: 620px; margin: 0; color: #aeb5c7; font-size: 13px; line-height: 1.8; }
+}

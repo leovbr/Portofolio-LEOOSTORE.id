@@ -285,16 +285,36 @@ const year=document.querySelector("#year");if(year)year.textContent=new Date().g
 })();
 
 
-/* Expand/collapse the supporting technology cards after the first twelve. */
+/* Staggered expand/collapse for the additional technology cards. */
 (()=> {
- const grid=document.getElementById("techSkillGrid");
+ const extra=document.getElementById("techExtraGrid");
  const button=document.getElementById("techShowAll");
- if(!grid||!button)return;
+ if(!extra||!button)return;
+ let expanded=false;
+ extra.style.maxHeight="0px";
  button.addEventListener("click",()=>{
-  const expanded=grid.classList.toggle("show-all");
+  expanded=!expanded;
   button.setAttribute("aria-expanded",String(expanded));
   button.innerHTML=expanded
-   ? 'Sembunyikan <span aria-hidden="true">⌄</span>'
+   ? 'Sembunyikan <span aria-hidden="true">⌃</span>'
    : 'Lihat semuanya <span aria-hidden="true">⌄</span>';
+  if(expanded){
+   extra.inert=false;
+   extra.setAttribute("aria-hidden","false");
+   extra.classList.add("is-expanded");
+   extra.style.maxHeight=extra.scrollHeight+"px";
+  }else{
+   extra.style.maxHeight=extra.scrollHeight+"px";
+   requestAnimationFrame(()=>{
+    extra.classList.remove("is-expanded");
+    extra.style.maxHeight="0px";
+   });
+   extra.inert=true;
+   extra.setAttribute("aria-hidden","true");
+  }
+ });
+ extra.addEventListener("transitionend",event=>{
+  if(event.propertyName!=="max-height")return;
+  if(expanded)extra.style.maxHeight="none";
  });
 })();

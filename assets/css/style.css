@@ -480,3 +480,16 @@ body{top:0!important}.skiptranslate iframe{display:none!important}.goog-logo-lin
 @media(max-width:620px){.main-nav .leo-language-wrap{align-self:flex-start;margin:8px 5px!important;}}
 /* Hide the two introductory hero text elements while preserving the rest of the hero. */
 .hero-copy > .eyebrow,.hero-copy > h1{display:none!important;}
+
+
+/* Mobile navbar: compact language icon sits directly before the hamburger. */
+.site-header{position:relative;}
+.site-header > .leo-language-wrap{position:absolute!important;right:24px;top:50%;transform:translateY(-50%);}
+.site-header > .leo-language-wrap .leo-language-button{min-width:38px!important;min-height:38px!important;justify-content:center!important;padding:6px!important;}
+.site-header > .leo-language-wrap #leoLanguageLabel,.site-header > .leo-language-wrap .leo-language-chevron{display:none!important;}
+.site-header > .leo-language-wrap .leo-language-menu{right:0!important;}
+@media(max-width:620px){
+ .site-header > .leo-language-wrap{right:64px!important;}
+ .site-header > .menu-toggle{position:relative;z-index:2;margin-left:auto;}
+ .site-header > .leo-language-wrap .leo-language-button{width:38px!important;height:38px!important;border-radius:10px!important;}
+}

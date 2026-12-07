@@ -120,3 +120,17 @@
 }
 .skill-info-use b { color:#a99af7; font-size:10px; letter-spacing:.8px; text-transform:uppercase; }
 .skill-info-use span { color:#d1d4e1; font-size:12px; line-height:1.7; }
+
+
+/* Supporting technologies and tools: no invented proficiency percentages. */
+.tech-skill--tool {
+  justify-content: center;
+  min-height: 94px;
+  padding-top: 12px;
+  padding-bottom: 10px;
+}
+.tech-skill--tool .tech-skill-note {
+  color: #9299ad;
+  font-size: 8px;
+  line-height: 1.35;
+}

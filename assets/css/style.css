@@ -493,3 +493,23 @@ body{top:0!important}.skiptranslate iframe{display:none!important}.goog-logo-lin
  .site-header > .menu-toggle{position:relative;z-index:2;margin-left:auto;}
  .site-header > .leo-language-wrap .leo-language-button{width:38px!important;height:38px!important;border-radius:10px!important;}
 }
+
+
+/* Mobile header: keep language control in the header row, beside the menu toggle. */
+@media (max-width: 720px) {
+  .site-header > .leo-language-wrap {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    left: auto !important;
+    transform: none !important;
+    margin-left: auto !important;
+    margin-right: 8px !important;
+    flex: 0 0 auto !important;
+  }
+  .site-header > .menu-toggle {
+    position: relative !important;
+    margin-left: 0 !important;
+    flex: 0 0 38px !important;
+  }
+}

@@ -398,3 +398,34 @@ body.public-site [tabindex]:not([tabindex="-1"]) {
     margin-bottom: 18px !important;
   }
 }
+
+
+/* Mobile package carousel: full-width viewport with correctly centered cards. */
+@media (max-width: 760px) {
+  .public-site .projects-section {
+    padding-bottom: 22px !important;
+  }
+  .public-site .packages-section {
+    padding-top: 22px !important;
+    margin-top: 0 !important;
+  }
+  .public-site .package-carousel-shell {
+    width: 100vw !important;
+    max-width: none !important;
+    margin-left: calc(50% - 50vw) !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  .public-site .package-track {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 12px calc((100vw - min(350px, 82vw)) / 2) 22px !important;
+    gap: 18px !important;
+    scroll-padding-inline: calc((100vw - min(350px, 82vw)) / 2) !important;
+  }
+  .public-site .package-card {
+    flex: 0 0 min(350px, 82vw) !important;
+    width: min(350px, 82vw) !important;
+    box-sizing: border-box !important;
+  }
+}

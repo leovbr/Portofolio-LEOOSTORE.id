@@ -141,3 +141,59 @@
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* Mobile viewport alignment: keep the hero close to the navbar and the
+   technology panel within the available screen width. */
+@media (max-width: 760px) {
+  .public-site .site-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+    width: 100%;
+  }
+
+  .public-site .hero {
+    display: block !important;
+    min-height: 0 !important;
+    padding-top: 22px !important;
+    padding-bottom: 42px !important;
+    align-items: initial !important;
+  }
+
+  .public-site .hero-copy {
+    width: 100%;
+    margin: 0 !important;
+  }
+
+  .public-site .hero-lead {
+    margin-top: 0 !important;
+  }
+
+  .public-site .hero-visual.tech-hero-visual {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 28px 0 0 !important;
+    display: block !important;
+  }
+
+  .public-site .tech-hero-visual .visual-window,
+  .public-site .tech-hero-visual .tech-window {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    transform: none !important;
+    margin-inline: auto !important;
+  }
+
+  .public-site .tech-hero-visual .tech-window-content {
+    width: 100%;
+  }
+
+  .public-site .tech-hero-visual .visual-orbit {
+    max-width: 100%;
+  }
+}

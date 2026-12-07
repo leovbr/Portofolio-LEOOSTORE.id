@@ -574,8 +574,16 @@ body.public-site [tabindex]:not([tabindex="-1"]) {
 .public-site #projectGrid.is-horizontal > .project-card .project-info {
   width: 100%;
   min-width: 0;
-  padding: 19px 20px 21px;
+  padding: 15px 16px 17px;
   text-align: left;
+}
+.public-site #projectGrid.is-horizontal > .project-card .description-more {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  padding: 0;
+  text-align: left;
+  vertical-align: top;
 }
 .public-site #projectGrid.is-horizontal > .project-card .project-meta,
 .public-site #projectGrid.is-horizontal > .project-card .project-price,

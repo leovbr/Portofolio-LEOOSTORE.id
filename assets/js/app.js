@@ -9,7 +9,16 @@ const initialProjects=[
 const grid=document.querySelector("#projectGrid"),filters=document.querySelector("#projectFilters"),menuToggle=document.querySelector("#menuToggle"),mainNav=document.querySelector("#mainNav");
 let projects=initialProjects,categories=[{slug:"ecommerce",label:"E-commerce"},{slug:"business",label:"Business tools"},{slug:"web",label:"Web design"}];
 function safeText(value=""){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
-function renderFilters(active="all"){if(!filters)return;filters.innerHTML='<button class="filter-chip '+(active==="all"?"active":"")+'" data-filter="all">All projects</button>'+categories.map(c=>'<button class="filter-chip '+(active===c.slug?"active":"")+'" data-filter="'+safeText(c.slug)+'">'+safeText(c.label)+'</button>').join("")}
+let projectViewMode="vertical";
+function renderFilters(active="all"){
+ if(!filters)return;
+ filters.innerHTML='<button class="filter-chip '+(active==="all"?"active":"")+'" data-filter="all">All projects</button>'+
+  categories.map(c=>'<button class="filter-chip '+(active===c.slug?"active":"")+'" data-filter="'+safeText(c.slug)+'">'+safeText(c.label)+'</button>').join("")+
+  '<div class="project-view-toggle" role="group" aria-label="Cara menampilkan proyek">'+
+   '<button type="button" class="project-view-button '+(projectViewMode==="vertical"?"active":"")+'" data-project-view="vertical" aria-label="Tampilkan proyek ke bawah" aria-pressed="'+(projectViewMode==="vertical")+'" title="Scroll ke bawah"><span aria-hidden="true">↓</span></button>'+
+   '<button type="button" class="project-view-button '+(projectViewMode==="horizontal"?"active":"")+'" data-project-view="horizontal" aria-label="Geser proyek ke samping" aria-pressed="'+(projectViewMode==="horizontal")+'" title="Geser kanan-kiri"><span aria-hidden="true">↔</span></button>'+
+  '</div>';
+}
 let projectCardSlideTimers=[];
 function initProjectCardAutoSlides(){
  projectCardSlideTimers.forEach(timer=>clearInterval(timer));projectCardSlideTimers=[];
@@ -26,7 +35,7 @@ function initProjectCardAutoSlides(){
  });
 }
 function renderProjects(category="all"){
- if(!grid)return;projectCardSlideTimers.forEach(timer=>clearInterval(timer));projectCardSlideTimers=[];const visible=projects.filter(p=>category==="all"||p.category===category);
+ if(!grid)return;projectCardSlideTimers.forEach(timer=>clearInterval(timer));projectCardSlideTimers=[];grid.classList.toggle("is-horizontal",projectViewMode==="horizontal");const visible=projects.filter(p=>category==="all"||p.category===category);
  if(!visible.length){grid.innerHTML='<div class="empty-state">Belum ada project di kategori ini.</div>';return}
  grid.innerHTML=visible.map(p=>{
  const projectNumber=Math.max(1,projects.findIndex(item=>item.id===p.id)+1);
@@ -51,6 +60,18 @@ async function loadPublicProjects(){try{
  renderFilters("all");renderProjects("all");
  }catch(error){console.error("Portfolio Supabase load failed:",error);if(grid)grid.innerHTML='<div class="empty-state" role="alert">Data portfolio belum berhasil dimuat. Periksa koneksi lalu <button type="button" id="retryPortfolioLoad" class="text-link">coba lagi</button>.</div>';document.querySelector("#retryPortfolioLoad")?.addEventListener("click",loadPublicProjects)}}
 filters?.addEventListener("click",event=>{const button=event.target.closest("[data-filter]");if(!button)return;filters.querySelectorAll(".filter-chip").forEach(chip=>chip.classList.toggle("active",chip===button));renderProjects(button.dataset.filter)});
+filters?.addEventListener("click",event=>{
+ const button=event.target.closest("[data-project-view]");
+ if(!button)return;
+ projectViewMode=button.dataset.projectView==="horizontal"?"horizontal":"vertical";
+ filters.querySelectorAll("[data-project-view]").forEach(control=>{
+  const active=control===button;
+  control.classList.toggle("active",active);
+  control.setAttribute("aria-pressed",String(active));
+ });
+ grid?.classList.toggle("is-horizontal",projectViewMode==="horizontal");
+ if(projectViewMode==="horizontal")grid?.scrollTo({left:0,behavior:"smooth"});
+});
 menuToggle?.addEventListener("click",()=>{const open=mainNav.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open))});
 mainNav?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{mainNav.classList.remove("open");menuToggle?.setAttribute("aria-expanded","false")}));
 

@@ -472,3 +472,77 @@ body.public-site [tabindex]:not([tabindex="-1"]) {
   .public-site .footer-brand { display: inline-flex; margin-bottom: 12px; }
   .public-site .footer-copy { max-width: 620px; margin: 0; color: #aeb5c7; font-size: 13px; line-height: 1.8; }
 }
+
+
+/* Project presentation switch: vertical list or touch-friendly horizontal carousel. */
+.public-site #projectFilters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.public-site .project-view-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  flex: 0 0 auto;
+  padding: 3px;
+  border: 1px solid rgba(169,154,247,.2);
+  border-radius: 999px;
+  background: rgba(12,16,29,.62);
+}
+.public-site .project-view-button {
+  width: 32px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #aeb5c7;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.public-site .project-view-button.active {
+  color: #f4efff;
+  background: linear-gradient(120deg,#8068d7,#6255b6);
+  box-shadow: 0 3px 12px rgba(112,88,200,.24);
+}
+.public-site .project-view-button:focus-visible {
+  outline: 2px solid #b7a5ff;
+  outline-offset: 2px;
+}
+.public-site #projectGrid.is-horizontal {
+  display: flex !important;
+  flex-wrap: nowrap;
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 14px;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
+}
+.public-site #projectGrid.is-horizontal::-webkit-scrollbar { display: none; }
+.public-site #projectGrid.is-horizontal > .project-card {
+  flex: 0 0 min(440px, 86%);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.public-site #projectGrid.is-horizontal > .empty-state { flex: 0 0 100%; }
+@media (max-width: 650px) {
+  .public-site #projectFilters { column-gap: 7px; row-gap: 8px; }
+  .public-site .project-view-toggle { margin-left: auto; }
+  .public-site #projectGrid.is-horizontal { gap: 12px; }
+  .public-site #projectGrid.is-horizontal > .project-card { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .public-site .project-view-button { transition: none; }
+  .public-site #projectGrid.is-horizontal { scroll-behavior: auto; }
+}

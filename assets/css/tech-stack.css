@@ -309,3 +309,21 @@
   .tech-marquee-viewport { overflow-x: auto; scrollbar-width: none; }
   .tech-marquee-viewport::-webkit-scrollbar { display: none; }
 }
+
+
+/* Keep the marquee visually open: remove legacy orbit rings and side frame lines. */
+.tech-hero-visual .visual-orbit,
+.tech-hero-visual::before,
+.tech-hero-visual::after { display: none !important; }
+.tech-hero-visual,
+.tech-hero-visual .tech-window,
+.tech-hero-visual .tech-window-content {
+  border-left: 0 !important;
+  border-right: 0 !important;
+  outline: 0 !important;
+}
+.tech-hero-visual { overflow: visible !important; }
+.tech-marquee,
+.tech-marquee-viewport { border-left: 0 !important; border-right: 0 !important; }
+.tech-marquee-viewport { border-radius: 0 !important; }
+.tech-marquee-group.is-duplicate .tech-info-button { display: none !important; }

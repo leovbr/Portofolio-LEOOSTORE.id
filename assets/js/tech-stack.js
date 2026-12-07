@@ -54,6 +54,7 @@
   requestAnimationFrame(tick);
  });
 
+ const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  const states=[];
  marquee.querySelectorAll(".tech-marquee-viewport").forEach(viewport=>{
   const track=viewport.querySelector(".tech-marquee-track");
@@ -94,7 +95,7 @@
  const frame=now=>{
   const dt=Math.min((now-previous)/1000,.05);previous=now;
   states.forEach(state=>{
-   if(!state.paused&&!state.dragging&&state.width){
+   if(!reduceMotion&&!state.paused&&!state.dragging&&state.width){
     state.offset=(state.offset+state.speed*dt)%state.width;
     state.track.style.transform="translate3d("+(-state.offset)+"px,0,0)";
    }

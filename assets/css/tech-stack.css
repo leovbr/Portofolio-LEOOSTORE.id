@@ -122,7 +122,7 @@
 .skill-info-use span { color:#d1d4e1; font-size:12px; line-height:1.7; }
 
 
-/* Supporting technologies and tools: no invented proficiency percentages. */
+/* Supporting technologies use the same proficiency indicators as core skills. */
 .tech-skill--tool {
   justify-content: center;
   min-height: 94px;

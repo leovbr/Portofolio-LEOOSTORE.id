@@ -546,3 +546,71 @@ body.public-site [tabindex]:not([tabindex="-1"]) {
   .public-site .project-view-button { transition: none; }
   .public-site #projectGrid.is-horizontal { scroll-behavior: auto; }
 }
+
+
+/* Horizontal project mode: show one complete card without side peeks. */
+.public-site #projectGrid.is-horizontal {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  padding: 2px 0 14px !important;
+  gap: 14px !important;
+  scroll-padding-inline: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  align-items: stretch !important;
+}
+.public-site #projectGrid.is-horizontal > .project-card {
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  scroll-snap-align: start !important;
+  text-align: left !important;
+}
+.public-site #projectGrid.is-horizontal > .project-card .project-info {
+  width: 100%;
+  min-width: 0;
+  padding: 19px 20px 21px;
+  text-align: left;
+}
+.public-site #projectGrid.is-horizontal > .project-card .project-meta,
+.public-site #projectGrid.is-horizontal > .project-card .project-price,
+.public-site #projectGrid.is-horizontal > .project-card .project-links {
+  width: 100%;
+}
+.public-site #projectGrid.is-horizontal > .project-card .project-description-preview,
+.public-site #projectGrid.is-horizontal > .project-card .project-description-preview p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.public-site #projectGrid.is-horizontal > .project-card .project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+.public-site #projectGrid.is-horizontal > .project-card:active {
+  border-color: rgba(169, 145, 255, .95) !important;
+  box-shadow:
+    0 0 0 1px rgba(169, 145, 255, .48),
+    0 0 18px rgba(139, 115, 235, .34),
+    0 0 34px rgba(87, 184, 218, .14),
+    0 18px 44px rgba(0, 0, 0, .24) !important;
+}
+.public-site #projectGrid.is-horizontal > .project-card:focus-within {
+  border-color: rgba(169, 145, 255, .82) !important;
+  box-shadow:
+    0 0 0 1px rgba(169, 145, 255, .36),
+    0 0 20px rgba(139, 115, 235, .24) !important;
+}
+@media (max-width: 650px) {
+  .public-site #projectGrid.is-horizontal { gap: 12px !important; }
+  .public-site #projectGrid.is-horizontal > .project-card {
+    flex-basis: 100% !important;
+    width: 100% !important;
+  }
+}

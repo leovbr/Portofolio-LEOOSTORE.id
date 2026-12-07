@@ -197,3 +197,71 @@
     max-width: 100%;
   }
 }
+
+
+/* Mobile: use the full available viewport evenly on both sides.
+   Keep every public-page content column inside the same centered container. */
+@media (max-width: 760px) {
+  .public-site,
+  .public-site body,
+  .public-site main {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .public-site .section-wrap,
+  .public-site .inner-page-main,
+  .public-site .hero.section-wrap {
+    width: calc(100% - 32px) !important;
+    max-width: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .public-site .hero-copy,
+  .public-site .hero-proof-grid,
+  .public-site .hero-visual,
+  .public-site .tech-hero-visual,
+  .public-site .tech-hero-visual .visual-window,
+  .public-site .tech-hero-visual .tech-window,
+  .public-site .tech-window-content {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .public-site .tech-hero-visual {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .public-site .hero-proof-grid,
+  .public-site .tech-skill-grid,
+  .public-site .tech-extra-grid,
+  .public-site .project-grid,
+  .public-site .home-testimonial-grid,
+  .public-site .service-grid {
+    min-width: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .public-site .hero-proof-benefits {
+    grid-column: 1 / -1;
+  }
+
+  .public-site .tech-skill-grid,
+  .public-site .tech-extra-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .public-site .tech-skill,
+  .public-site .project-card,
+  .public-site .service-card,
+  .public-site .home-testimonial-card {
+    min-width: 0;
+  }
+}

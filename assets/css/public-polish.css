@@ -719,3 +719,48 @@ body.public-site [tabindex]:not([tabindex="-1"]) {
     min-width: 0 !important;
   }
 }
+
+/* Keep the public navbar pinned to the top while the page scrolls. */
+body.public-site {
+  padding-top: 82px !important;
+}
+body.public-site > .site-header {
+  position: fixed !important;
+  inset: 0 0 auto 0 !important;
+  width: 100% !important;
+  z-index: 2000 !important;
+}
+@media (max-width: 760px) {
+  body.public-site { padding-top: 68px !important; }
+  body.public-site > .site-header {
+    min-height: 68px !important;
+  }
+}
+
+/* Preserve the vivid purple/cyan illuminated outline on project cards
+   in both vertical and horizontal presentation modes. */
+.public-site #projectGrid > .project-card {
+  transition:
+    border-color .2s ease,
+    box-shadow .2s ease,
+    transform .2s ease !important;
+}
+.public-site #projectGrid > .project-card:hover,
+.public-site #projectGrid > .project-card:active,
+.public-site #projectGrid > .project-card:focus-within {
+  border-color: rgba(174, 151, 255, .98) !important;
+  box-shadow:
+    0 0 0 1px rgba(174, 151, 255, .62),
+    0 0 18px rgba(139, 115, 235, .48),
+    0 0 34px rgba(87, 184, 218, .22),
+    0 16px 40px rgba(0, 0, 0, .24) !important;
+}
+.public-site #projectGrid.is-horizontal > .project-card:active,
+.public-site #projectGrid.is-horizontal > .project-card:focus-within {
+  border-color: rgba(184, 164, 255, 1) !important;
+  box-shadow:
+    0 0 0 1px rgba(184, 164, 255, .72),
+    0 0 22px rgba(139, 115, 235, .52),
+    0 0 38px rgba(87, 184, 218, .24),
+    0 16px 40px rgba(0, 0, 0, .24) !important;
+}

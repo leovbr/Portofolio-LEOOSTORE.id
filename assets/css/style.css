@@ -513,3 +513,15 @@ body{top:0!important}.skiptranslate iframe{display:none!important}.goog-logo-lin
     flex: 0 0 38px !important;
   }
 }
+
+
+/* Hide requested portfolio intro labels and section headings. */
+.hero-note,
+.tech-window .window-top,
+.tech-window .mock-greeting,
+.tech-window .tech-headline,
+.tech-window .tech-subtitle,
+.intro-strip,
+.projects-section > .section-heading {
+  display: none !important;
+}

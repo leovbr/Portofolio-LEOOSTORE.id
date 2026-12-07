@@ -45,6 +45,7 @@ function renderProjects(category="all"){
  const descriptionParts=String(p.description||"").split(/\r?\n/).map(line=>line.trim()).filter(Boolean);const cardParts=descriptionParts.filter(line=>line!=="Panduan Penggunaan DashboardOwner");const cardDescription=cardParts[0]||"";const hasMoreDescription=descriptionParts.length>1;
  return '<article class="project-card">'+gallery+'<div class="project-info"><div class="project-meta"><span>'+safeText(p.categoryLabel)+'</span><span class="project-status">'+safeText(p.status)+'</span></div>'+(p.show_price&&p.price_min!=null&&p.price_max!=null?'<div class="project-price"><span>Price</span><strong>'+new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(p.price_min)+' – '+new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(p.price_max)+'</strong></div>':'')+'<h3>'+safeText(p.name)+'</h3>'+(cardDescription?'<div class="project-description-preview"><p>'+safeText(cardDescription.length>190?cardDescription.slice(0,190).trimEnd()+"…":cardDescription)+'</p>'+(hasMoreDescription?'<button class="description-more" type="button" data-description-id="'+safeText(p.id)+'">Lihat seluruh deskripsi dan cara menggunakannya</button>':'')+'</div>':'')+'<div class="project-links">'+(p.url&&!p.is_private?'<a href="'+safeText(p.url)+'" target="_blank" rel="noopener">View project ↗</a>':(p.is_private?'<span class="project-status">Private project</span>':'<span class="project-status">Preview segera tersedia</span>'))+(p.show_admin_url&&p.admin_url?'<a class="admin-project-link" href="'+safeText(p.admin_url)+'" target="_blank" rel="noopener noreferrer">Admin panel ↗</a>':'')+(p.is_for_sale?'<a class="buy-website-link" href="https://wa.me/6285823538473?text='+encodeURIComponent("Halo LEOOSTORE.id, saya ingin membeli website ini: Project #"+projectNumber+" — "+p.name)+'" target="_blank" rel="noopener">Beli website ↗</a>':'')+'</div></div></article>'
  }).join("");
+ if(projectViewMode==="horizontal")grid.scrollLeft=0;
  initProjectCardAutoSlides();
 }
 async function loadPublicProjects(){try{
@@ -70,7 +71,7 @@ filters?.addEventListener("click",event=>{
   control.setAttribute("aria-pressed",String(active));
  });
  grid?.classList.toggle("is-horizontal",projectViewMode==="horizontal");
- if(projectViewMode==="horizontal")grid?.scrollTo({left:0,behavior:"smooth"});
+ if(projectViewMode==="horizontal"&&grid){grid.scrollLeft=0;grid.scrollTo({left:0,behavior:"auto"});}
 });
 menuToggle?.addEventListener("click",()=>{const open=mainNav.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open))});
 mainNav?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{mainNav.classList.remove("open");menuToggle?.setAttribute("aria-expanded","false")}));

@@ -346,3 +346,17 @@ body.public-site {
     box-sizing: border-box !important;
   }
 }
+
+
+/* Remove Android Chrome's default blue tap flash on public-site controls. */
+body.public-site button,
+body.public-site a,
+body.public-site [role="button"],
+body.public-site input,
+body.public-site select,
+body.public-site textarea,
+body.public-site summary,
+body.public-site label,
+body.public-site [tabindex]:not([tabindex="-1"]) {
+  -webkit-tap-highlight-color: transparent !important;
+}

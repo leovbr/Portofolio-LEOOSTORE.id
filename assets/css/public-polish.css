@@ -291,37 +291,34 @@
 }
 
 
-/* Carbon Fiber + Soft Grain — applied directly to the public-page body.
-   Direct background layers avoid pseudo-element stacking and opaque-body conflicts. */
+/* Carbon Fiber + Soft Grain — visible page-level texture only. */
 body.public-site {
   background-color: #0b0e18 !important;
   background-image:
-    radial-gradient(ellipse at 12% 8%, rgba(112, 78, 190, .12), transparent 34rem),
-    radial-gradient(ellipse at 88% 38%, rgba(45, 128, 145, .075), transparent 32rem),
+    radial-gradient(ellipse at 12% 8%, rgba(112, 78, 190, .16), transparent 34rem),
+    radial-gradient(ellipse at 88% 38%, rgba(45, 128, 145, .11), transparent 32rem),
     repeating-linear-gradient(45deg,
-      rgba(190, 205, 228, .045) 0px,
-      rgba(190, 205, 228, .045) 1px,
-      rgba(3, 6, 13, .075) 1px,
-      rgba(3, 6, 13, .075) 3px,
+      rgba(190, 205, 228, .105) 0px,
+      rgba(190, 205, 228, .105) 1px,
+      rgba(3, 6, 13, .13) 1px,
+      rgba(3, 6, 13, .13) 3px,
       transparent 3px,
-      transparent 6px),
+      transparent 7px),
     repeating-linear-gradient(-45deg,
-      rgba(145, 165, 198, .035) 0px,
-      rgba(145, 165, 198, .035) 1px,
-      rgba(3, 6, 13, .065) 1px,
-      rgba(3, 6, 13, .065) 3px,
+      rgba(145, 165, 198, .075) 0px,
+      rgba(145, 165, 198, .075) 1px,
+      rgba(3, 6, 13, .11) 1px,
+      rgba(3, 6, 13, .11) 3px,
       transparent 3px,
-      transparent 6px),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E"),
+      transparent 7px),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E"),
     linear-gradient(180deg, #0b0e18 0%, #0a0d17 48%, #0b0e18 100%) !important;
-  background-size: auto, auto, 8px 8px, 8px 8px, 180px 180px, auto !important;
+  background-size: auto, auto, 10px 10px, 10px 10px, 180px 180px, auto !important;
   background-attachment: fixed !important;
-  background-blend-mode: screen, screen, soft-light, multiply, soft-light, normal !important;
+  background-blend-mode: screen, screen, soft-light, soft-light, soft-light, normal !important;
 }
 @media (max-width: 760px) {
-  body.public-site {
-    background-attachment: scroll !important;
-  }
+  body.public-site { background-attachment: scroll !important; }
 }
 
 /* Page-level surfaces stay transparent so the body texture remains visible.

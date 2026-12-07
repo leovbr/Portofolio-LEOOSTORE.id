@@ -327,3 +327,45 @@
 .tech-marquee-viewport { border-left: 0 !important; border-right: 0 !important; }
 .tech-marquee-viewport { border-radius: 0 !important; }
 .tech-marquee-group.is-duplicate .tech-info-button { display: none !important; }
+
+
+/* Larger technology logos: double the original 34px icon frame. */
+.tech-marquee-group > .tech-skill .tech-icon,
+.tech-skill--tool .tech-icon {
+  width: 68px !important;
+  height: 68px !important;
+  min-width: 68px !important;
+  min-height: 68px !important;
+  flex: 0 0 68px !important;
+  padding: 8px !important;
+  border-radius: 13px !important;
+}
+.tech-skill--tool .tech-icon svg {
+  width: 38px !important;
+  height: 38px !important;
+}
+.tech-marquee-group > .tech-skill {
+  min-height: 148px;
+}
+@media (max-width: 650px) {
+  .tech-marquee-group > .tech-skill {
+    min-height: 148px;
+  }
+}
+
+/* Supporting copy below the project section label. */
+.project-intro-description {
+  max-width: 620px;
+  margin: 10px 0 18px;
+  color: #aeb5c7;
+  font-size: 14px;
+  line-height: 1.75;
+}
+@media (max-width: 760px) {
+  .project-intro-description {
+    max-width: 100%;
+    margin: 8px 0 14px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+}

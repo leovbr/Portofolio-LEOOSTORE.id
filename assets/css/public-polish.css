@@ -686,3 +686,20 @@ body.public-site [tabindex]:not([tabindex="-1"]) {
     max-width: 82vw !important;
   }
 }
+
+
+/* Center each project card in horizontal mode on narrow screens. */
+@media (max-width: 650px) {
+  .public-site #projectGrid.is-horizontal {
+    padding-left: calc((100vw - 82vw) / 2) !important;
+    padding-right: calc((100vw - 82vw) / 2) !important;
+    scroll-padding-left: calc((100vw - 82vw) / 2) !important;
+    scroll-padding-right: calc((100vw - 82vw) / 2) !important;
+  }
+  .public-site #projectGrid.is-horizontal > .project-card {
+    flex: 0 0 82vw !important;
+    width: 82vw !important;
+    max-width: 82vw !important;
+    scroll-snap-align: center !important;
+  }
+}

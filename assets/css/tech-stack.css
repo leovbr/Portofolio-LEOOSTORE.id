@@ -249,3 +249,63 @@
     transition-delay: 0ms;
   }
 }
+
+
+/* Two-row continuous skill marquee; the surrounding terminal panel is removed. */
+.tech-window,
+.tech-hero-visual .visual-window.tech-window {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  transform: none !important;
+}
+.tech-window .window-top { display: none !important; }
+.tech-window-content { padding: 0 !important; overflow: visible !important; }
+.tech-window-content > .mock-greeting,
+.tech-window-content > .tech-headline,
+.tech-window-content > .tech-subtitle { display: none !important; }
+.tech-stack-heading { margin: 0 0 12px !important; }
+.tech-marquee { display: flex; flex-direction: column; gap: 12px; width: 100%; min-width: 0; }
+.tech-marquee-viewport {
+  width: 100%;
+  overflow: hidden;
+  min-width: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.tech-marquee-viewport:active { cursor: grabbing; }
+.tech-marquee-track { display: flex; width: max-content; will-change: transform; }
+.tech-marquee-group { display: flex; align-items: stretch; flex: 0 0 auto; gap: 10px; padding-right: 10px; }
+.tech-marquee-group > .tech-skill {
+  flex: 0 0 132px;
+  width: 132px;
+  min-height: 116px;
+  box-sizing: border-box;
+  padding: 10px 9px 8px;
+  gap: 5px;
+}
+.tech-marquee-group .tech-skill > b { max-width: 100%; font-size: 9px; }
+.tech-marquee-group .tech-skill-note { font-size: 8px; }
+.tech-marquee-group.is-duplicate { pointer-events: none; }
+.tech-marquee-group.is-duplicate .tech-info-button { visibility: hidden; }
+@media (max-width: 650px) {
+  .tech-hero-visual { min-height: 0 !important; height: auto !important; padding: 8px 0 !important; }
+  .tech-hero-visual .visual-window { width: 100% !important; }
+  .tech-marquee { gap: 9px; }
+  .tech-marquee-group { gap: 8px; padding-right: 8px; }
+  .tech-marquee-group > .tech-skill { flex-basis: 124px; width: 124px; min-height: 112px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tech-marquee-viewport { overflow-x: auto; scrollbar-width: none; }
+  .tech-marquee-viewport::-webkit-scrollbar { display: none; }
+}

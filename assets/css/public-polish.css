@@ -791,7 +791,7 @@ body.public-site > .site-header {
   z-index: 2;
   padding: 1.6px;
   border-radius: inherit;
-  background: conic-gradient(from 0deg, transparent 0deg 238deg, rgba(139,115,235,.12) 250deg, rgba(184,164,255,.98) 278deg, rgba(111,211,231,.98) 310deg, rgba(184,164,255,.72) 338deg, transparent 360deg);
+  background: conic-gradient(from var(--project-border-angle), transparent 0deg 238deg, rgba(139,115,235,.12) 250deg, rgba(184,164,255,.98) 278deg, rgba(111,211,231,.98) 310deg, rgba(184,164,255,.72) 338deg, transparent 360deg);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -800,12 +800,17 @@ body.public-site > .site-header {
   animation: project-border-flow 3s linear infinite;
 }
 .public-site #projectGrid > .project-card.is-selected > * { position: relative; z-index: 1; }
-@keyframes project-border-flow { to { transform: rotate(1turn); } }
+@keyframes project-border-flow { to { --project-border-angle: 360deg; } }
 @media (prefers-reduced-motion: reduce) {
   .public-site #projectGrid > .project-card.is-selected::before { animation: none !important; }
 }
 
 /* Selected project card: flowing border light. */
+@property --project-border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
 .public-site #projectGrid > .project-card.is-selected {
   position: relative !important;
   isolation: isolate !important;

@@ -804,3 +804,31 @@ body.public-site > .site-header {
 @media (prefers-reduced-motion: reduce) {
   .public-site #projectGrid > .project-card.is-selected::before { animation: none !important; }
 }
+
+/* Selected project card: flowing border light. */
+.public-site #projectGrid > .project-card.is-selected {
+  position: relative !important;
+  isolation: isolate !important;
+  border-color: rgba(184,164,255,.98) !important;
+  box-shadow: 0 0 0 1px rgba(174,151,255,.62), 0 0 22px rgba(139,115,235,.50), 0 0 38px rgba(87,184,218,.24), 0 16px 40px rgba(0,0,0,.24) !important;
+}
+.public-site #projectGrid > .project-card.is-selected::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 1.6px;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg, transparent 0deg 238deg, rgba(139,115,235,.12) 250deg, rgba(184,164,255,.98) 278deg, rgba(111,211,231,.98) 310deg, rgba(184,164,255,.72) 338deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: project-border-flow 3s linear infinite;
+}
+.public-site #projectGrid > .project-card.is-selected > * { position: relative; z-index: 1; }
+@keyframes project-border-flow { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) {
+  .public-site #projectGrid > .project-card.is-selected::before { animation: none !important; }
+}

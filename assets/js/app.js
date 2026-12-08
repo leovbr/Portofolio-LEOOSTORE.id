@@ -47,7 +47,34 @@ function renderProjects(category="all"){
  }).join("");
  if(projectViewMode==="horizontal")grid.scrollLeft=0;
  initProjectCardAutoSlides();
+syncSelectedProjectCard();
 }
+function syncSelectedProjectCard(){
+ if(!grid)return;
+ const cards=[...grid.querySelectorAll(":scope > .project-card")];
+ if(!cards.length)return;
+ if(projectViewMode==="horizontal"){
+  const center=grid.getBoundingClientRect().left+grid.clientWidth/2;
+  let nearest=null,distance=Infinity;
+  cards.forEach(card=>{const rect=card.getBoundingClientRect();const d=Math.abs(rect.left+rect.width/2-center);if(d<distance){distance=d;nearest=card}});
+  cards.forEach(card=>card.classList.toggle("is-selected",card===nearest));
+ }else{
+  const selected=grid.querySelector(":scope > .project-card.is-selected");
+  cards.forEach(card=>card.classList.toggle("is-selected",card===selected));
+ }
+}
+let projectSelectionFrame=0;
+grid?.addEventListener("scroll",()=>{
+ if(projectViewMode!=="horizontal"||projectSelectionFrame)return;
+ projectSelectionFrame=requestAnimationFrame(()=>{projectSelectionFrame=0;syncSelectedProjectCard()});
+},{passive:true});
+grid?.addEventListener("click",event=>{
+ const card=event.target.closest("#projectGrid > .project-card");
+ if(!card)return;
+ if(projectViewMode==="vertical"){
+  grid.querySelectorAll(":scope > .project-card").forEach(item=>item.classList.toggle("is-selected",item===card));
+ }else syncSelectedProjectCard();
+});
 async function loadPublicProjects(){try{
  if(!db)throw new Error("Supabase SDK gagal dimuat. Periksa koneksi CDN atau refresh halaman.");
  const [projectResult,categoryResult]=await Promise.all([
@@ -72,6 +99,7 @@ filters?.addEventListener("click",event=>{
  });
  grid?.classList.toggle("is-horizontal",projectViewMode==="horizontal");
  if(projectViewMode==="horizontal"&&grid){grid.scrollLeft=0;grid.scrollTo({left:0,behavior:"auto"});}
+ requestAnimationFrame(()=>syncSelectedProjectCard());
 });
 menuToggle?.addEventListener("click",()=>{const open=mainNav.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open))});
 mainNav?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{mainNav.classList.remove("open");menuToggle?.setAttribute("aria-expanded","false")}));

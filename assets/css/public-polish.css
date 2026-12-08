@@ -764,3 +764,14 @@ body.public-site > .site-header {
     0 0 38px rgba(87, 184, 218, .24),
     0 16px 40px rgba(0, 0, 0, .24) !important;
 }
+
+/* Obsidian Aurora — project cards only; preserve media, geometry and glow. */
+.public-site #projectGrid > .project-card {
+  background-color: #0b0c14 !important;
+  background-image:
+    radial-gradient(ellipse at 92% 8%, rgba(73, 50, 122, .30) 0%, rgba(73, 50, 122, 0) 44%),
+    radial-gradient(ellipse at 8% 92%, rgba(37, 78, 114, .28) 0%, rgba(37, 78, 114, 0) 48%),
+    radial-gradient(ellipse at 52% 0%, rgba(24, 33, 58, .42) 0%, rgba(24, 33, 58, 0) 58%),
+    linear-gradient(145deg, #11121d 0%, #0b0c14 54%, #101321 100%) !important;
+  background-blend-mode: screen, screen, screen, normal !important;
+}
